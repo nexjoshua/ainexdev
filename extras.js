@@ -526,4 +526,108 @@
   // keep the sub-menu open anywhere in the Work area (flagship builds → AI voice agent)
   ScrollTrigger.create({ trigger: '#work', endTrigger: '#ai-voice-agent', start: 'top 55%', end: 'bottom 55%',
     onToggle: s => group.classList.toggle('is-open', s.isActive) });
+})();/* =========================================================
+   CASE STUDY 03 — aircon funnel simulator (#cs3Sim)
+   One lead, two paths: books straight away, or leaves and
+   gets chased by Chloe until they book. Edit PATHS to change it.
+   ========================================================= */
+(() => {
+  'use strict';
+  const root = document.getElementById('cs3Sim');
+  if (!root) return;
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r = root) => r.querySelector(s);
+  const $$ = (s, r = root) => Array.from(r.querySelectorAll(s));
+  const browser = $('.cs3-browser'), url = $('[data-url]'), thread = $('#cs3Thread');
+  const steps = $$('#cs3Steps li'), tagsEl = $('#cs3Tags'), status = $('#cs3Status');
+  const toggles = $$('.cs2-toggle button'), replay = $('#cs3Replay');
+  const LP = 'deanrae.airconquote.com.au', BOOK = LP + '/book?name=Sam…';
+  const LINK = '<u>deanrae.airconquote.com.au/book</u>';
+
+  // each event: t = ms from start. step = journey step to highlight; skip = steps to strike out
+  const START = [
+    { t: 0, step: 1, view: 'lp', url: LP, status: 'Sam sees the ad and fills in the quote form: split system, postcode 2703.' },
+    { t: 1500, step: 2, tags: ['landing page'], status: 'Workflow 1 tags him "landing page", creates the opportunity and alerts the team.' },
+    { t: 3000, step: 3, view: 'book', url: BOOK, status: 'The booking page opens with his name, mobile and email already filled in.' },
+  ];
+  const PATHS = {
+    book: [...START,
+      { t: 4600, step: 6, skip: [4, 5], view: 'booked', tags: ['landing page', 'lp call booked:ok'], ok: true,
+        msg: { c: 'sys is-quiet', h: 'Booked straight away. Chloe never sends a message.' },
+        status: 'He picks Tuesday 10:00 am. Workflow 4 tags "lp call booked" and queues the reminders. No chase needed.' },
+      { t: 6000, msg: { c: 'sys', h: 'WF4 texts the confirmation · reminders 1 h and 10 min before' } },
+    ],
+    chase: [...START,
+      { t: 4600, view: 'left', status: 'He gets distracted and closes the tab without booking.' },
+      { t: 6000, step: 4, tags: ['landing page', 'aw - lp chase:chase'], status: '3 minutes later, Workflow 6 sees no "lp call booked" tag, so it adds "aw - lp chase".' },
+      { t: 7400, step: 5, typing: true, status: 'The chase tag starts Chloe in AppointWise. The booking link goes in her first message.' },
+      { t: 8600, msg: { c: 'ai', h: `Hey Sam, Chloe here from Dean Rae Refrigeration 👋 Saw your quote request for a split system. Lock in a quick 10–15 min call with Dean here: ${LINK}` } },
+      { t: 10400, msg: { c: 'me', h: 'how much roughly?' } },
+      { t: 11200, typing: true, status: 'Price question: Chloe never quotes a price. She explains the process and re-sends the link.' },
+      { t: 12400, msg: { c: 'ai', h: `Depends on the system and your home, so Dean does a free site inspection, then gives you a straight price. Grab a time here: ${LINK}` } },
+      { t: 14200, msg: { c: 'me', h: 'done, booked tue 10am 👍' } },
+      { t: 15200, step: 6, view: 'booked', url: BOOK, ok: true, tags: ['landing page', 'aw - lp chase:gone', 'lp call booked:ok'],
+        msg: { c: 'sys', h: 'Booked · chase tag removed · Chloe stops' },
+        status: 'Workflow 4 tags "lp call booked" and removes the chase tag, so Chloe stops. Reminders go out 1 hour and 10 minutes before the call.' },
+    ],
+  };
+
+  let path = root.dataset.path || 'chase', timers = [], typingEl = null, started = false;
+  const clear = () => { timers.forEach(clearTimeout); timers = []; };
+  const dropTyping = () => { if (typingEl) { typingEl.remove(); typingEl = null; } };
+  const addMsg = ({ c, h }) => {
+    dropTyping();
+    const d = document.createElement('div');
+    d.className = 'cs3-msg ' + c; d.innerHTML = h;
+    thread.appendChild(d);
+    while (thread.children.length > 6) thread.firstElementChild.remove();
+  };
+  const setTags = list => {
+    tagsEl.innerHTML = list.map(x => { const [t, k] = x.split(':'); return `<span class="cs3-tag${k ? ' is-' + k : ''}">${t}</span>`; }).join('');
+  };
+  const apply = e => {
+    if (e.view) browser.dataset.view = e.view;
+    if (e.url) url.textContent = e.url;
+    if (e.status) status.textContent = e.status;
+    if (e.tags) setTags(e.tags);
+    if (e.step) steps.forEach(li => {
+      const n = +li.dataset.s;
+      if (n < e.step && !li.classList.contains('is-skip')) { li.classList.remove('is-on'); li.classList.add('is-done'); }
+      if (n === e.step) { li.classList.add('is-on'); li.classList.toggle('is-ok', !!e.ok); }
+    });
+    if (e.skip) e.skip.forEach(n => { const li = steps[n - 1]; li.classList.remove('is-on', 'is-done'); li.classList.add('is-skip'); });
+    if (e.typing && !RM) { dropTyping(); typingEl = document.createElement('div'); typingEl.className = 'cs3-msg ai typing'; typingEl.innerHTML = '<i></i><i></i><i></i>'; thread.appendChild(typingEl); }
+    if (e.msg) addMsg(e.msg);
+  };
+  const reset = () => {
+    clear(); dropTyping();
+    thread.innerHTML = '<div class="cs3-msg sys is-quiet">No messages yet</div>';
+    steps.forEach(li => li.className = '');
+    tagsEl.innerHTML = '';
+  };
+  const run = () => {
+    reset(); started = true;
+    const evs = PATHS[path];
+    if (RM) { thread.innerHTML = ''; evs.forEach(apply); return; }
+    evs.forEach(e => timers.push(setTimeout(() => {
+      if (e === evs[0]) thread.innerHTML = '';
+      apply(e);
+    }, e.t)));
+  };
+
+  toggles.forEach(b => b.addEventListener('click', () => {
+    path = b.dataset.path; root.dataset.path = path;
+    toggles.forEach(x => { const on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', String(on)); });
+    run();
+  }));
+  replay.addEventListener('click', run);
+
+  // first state before it plays
+  reset(); apply(PATHS[path][0]);
+  // start once, when the simulator scrolls into view
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !started) run();
+    }, { threshold: .35 }).observe(root);
+  } else run();
 })();
