@@ -49,10 +49,17 @@
   <p class="side-role">Systems · Web · AI</p>
   <nav class="side-nav" aria-label="Main">
     <a href="#home" data-nav="home"><i>01</i><span>Home</span></a>
-    <a href="#case" data-nav="case"><i>02</i><span>Case Study</span></a>
+    <div class="side-group" data-group-for="case">
+      <a href="#case" data-nav="case" aria-haspopup="true"><i>02</i><span>Case Study</span><b class="side-caret" aria-hidden="true"></b></a>
+      <div class="side-sub"><div>
+        <a href="#case" data-sub="ncr">North City Roofing</a>
+        <a href="#servicem8" data-sub="sm8">CRM → ServiceM8</a>
+        <a href="#aircon" data-sub="aircon">Aircon funnel + AI</a>
+      </div></div>
+    </div>
     <a href="#ad-funnels" data-nav="funnels"><i>03</i><span>Ad Funnels</span></a>
     <a href="#testimonials" data-nav="testimonials"><i>04</i><span>Testimonials</span></a>
-    <div class="side-group">
+    <div class="side-group" data-group-for="work">
       <a href="#work" data-nav="work" aria-haspopup="true"><i>05</i><span>Work</span><b class="side-caret" aria-hidden="true"></b></a>
       <div class="side-sub"><div>
         <a href="#automation-spotlight" data-sub="automations">Automations</a>
