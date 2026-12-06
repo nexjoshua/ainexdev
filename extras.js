@@ -649,7 +649,7 @@ try {
 } catch (e) { console.error('[extras] case study 03 simulator failed:', e); }
 /* =========================================================
    AD FUNNELS — landing page grid (#ad-funnels), from SITE.funnels
-   Screenshot order: your own file → live mShots screenshot → text fallback
+   Screenshots: assets/funnels/<id>-desktop.jpg + <id>-mobile.jpg (tools/capture-funnels.mjs)
    ========================================================= */
 try {
 (() => {
@@ -660,8 +660,6 @@ try {
   const esc = (s = '') => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const host = u => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
   const DIR = './assets/funnels/';
-  // live screenshot service (free, no key). vpw/vph = the browser size it renders at
-  const mshot = (u, vw, vh, w, h) => `https://s0.wp.com/mshots/v1/${encodeURIComponent(u)}?w=${w}&h=${h}&vpw=${vw}&vph=${vh}`;
 
   const count = document.getElementById('afCount');
   if (count) count.textContent = list.length;
@@ -673,12 +671,12 @@ try {
           <span class="af-bar"><i></i><i></i><i></i><em>${esc(host(f.url))}</em></span>
           <span class="af-shot">
             <img data-shot="d" alt="${esc(f.t)} landing page on desktop" loading="lazy" decoding="async"
-              data-local="${esc(f.img || DIR + f.id + '-desktop.jpg')}" data-live="${mshot(f.url, 1440, 900, 1440, 900)}">
+              data-local="${esc(f.img || DIR + f.id + '-desktop.jpg')}">
             <span class="af-fb"><b>${esc(f.t)}</b>${esc(f.h)}</span>
           </span>
         </figure>
         <span class="af-phone" aria-hidden="true"><img data-shot="m" alt="" loading="lazy" decoding="async"
-          data-local="${esc(f.mobile || DIR + f.id + '-mobile.jpg')}" data-live="${mshot(f.url, 390, 844, 390, 844)}"></span>
+          data-local="${esc(f.mobile || DIR + f.id + '-mobile.jpg')}"></span>
       </div>
       <div class="af-body">
         <p class="af-where">${esc(f.where)}</p>
@@ -692,23 +690,18 @@ try {
       </div>
     </article>`).join('');
 
-  // load each screenshot: own file first, then mShots (retry while it is still rendering), then the text fallback
+  // load each screenshot from assets/funnels/. Missing file → the card shows the headline instead.
+  // (Live screenshot services were dropped: they show a "Generating preview" image that can't be detected.)
   const loadShot = img => {
     const frame = img.closest('.af-frame'), card = img.closest('.af-card');
-    let tries = 0;
-    const fail = () => { img.removeAttribute('src'); (frame || card).classList.add('no-shot'); if (img.dataset.shot === 'm') card.classList.add('no-phone'); };
-    const live = () => { img.dataset.stage = 'live'; img.src = img.dataset.live + (tries ? '&t=' + tries : ''); };
     img.addEventListener('load', () => {
-      // mShots sends a small "generating" image the first time: wait and ask again
-      if (img.dataset.stage === 'live' && img.naturalWidth < 300) {
-        if (++tries <= 5) setTimeout(live, 3500); else fail();
-        return;
-      }
       img.classList.add('is-in');
       if (frame && img.dataset.shot === 'd') frame.setAttribute('data-lb', img.currentSrc || img.src);
     });
-    img.addEventListener('error', () => { img.dataset.stage === 'local' ? live() : fail(); });
-    img.dataset.stage = 'local';
+    img.addEventListener('error', () => {
+      img.removeAttribute('src');
+      if (img.dataset.shot === 'm') card.classList.add('no-phone'); else frame.classList.add('no-shot');
+    });
     img.src = img.dataset.local;
   };
   const imgs = Array.from(grid.querySelectorAll('img[data-shot]'));
