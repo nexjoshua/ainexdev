@@ -357,7 +357,7 @@ desktop: './videos/coastal-video.mp4', mobile: './videos/coastal-phone.mp4',
    One entry per landing page. Screenshots are found automatically:
    1. your own files in ./assets/funnels/<id>-desktop.jpg and <id>-mobile.jpg
       (run tools/capture-funnels.mjs to make them), or set img / mobile yourself
-   2. otherwise a live screenshot from WordPress mShots
+   2. with no file, the card shows the page headline instead
    region = the filter tab it shows under. case = link to its case study. */
 window.SITE.funnels = [
   { id: 'deanrae', t: 'Dean Rae Refrigeration', where: 'Riverina, NSW', region: 'NSW', url: 'https://deanrae.airconquote.com.au/', case: '#aircon',
