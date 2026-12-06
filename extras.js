@@ -509,24 +509,32 @@
   } else run();
 })();
 /* =========================================================
-   SIDEBAR — Work sub-menu: open + highlight while scrolling
+   SIDEBAR — Case Study + Work sub-menus: open + highlight while scrolling
    ========================================================= */
 (() => {
-  const group = document.querySelector('.side-group');
-  if (!group || !window.ScrollTrigger) return;
+  if (!window.ScrollTrigger) return;
   const $ = s => document.querySelector(s);
-  const link = k => group.querySelector(`[data-sub="${k}"]`);
-
-  [['automations', '#automation-spotlight', '#automation-library'], ['websites', '#websites', '#all-sites']].forEach(([k, a, b]) => {
-    if (!$(a)) return;
-    ScrollTrigger.create({ trigger: a, endTrigger: $(b) ? b : a, start: 'top 55%', end: 'bottom 55%',
-      onToggle: s => link(k).classList.toggle('is-on', s.isActive) });
+  const MENUS = [
+    { group: 'case', area: ['#case', '#aircon'],
+      subs: [['ncr', '#case', '#results'], ['sm8', '#servicem8', '#servicem8'], ['aircon', '#aircon', '#aircon']] },
+    { group: 'work', area: ['#work', '#ai-voice-agent'],
+      subs: [['automations', '#automation-spotlight', '#automation-library'], ['websites', '#websites', '#all-sites']] },
+  ];
+  MENUS.forEach(m => {
+    const group = document.querySelector(`.side-group[data-group-for="${m.group}"]`);
+    if (!group || !$(m.area[0])) return;
+    m.subs.forEach(([k, a, b]) => {
+      const link = group.querySelector(`[data-sub="${k}"]`);
+      if (!link || !$(a)) return;
+      ScrollTrigger.create({ trigger: a, endTrigger: $(b) ? b : a, start: 'top 55%', end: 'bottom 55%',
+        onToggle: s => link.classList.toggle('is-on', s.isActive) });
+    });
+    // keep the sub-menu open anywhere in its area
+    ScrollTrigger.create({ trigger: m.area[0], endTrigger: $(m.area[1]) ? m.area[1] : m.area[0], start: 'top 55%', end: 'bottom 55%',
+      onToggle: s => group.classList.toggle('is-open', s.isActive) });
   });
-
-  // keep the sub-menu open anywhere in the Work area (flagship builds → AI voice agent)
-  ScrollTrigger.create({ trigger: '#work', endTrigger: '#ai-voice-agent', start: 'top 55%', end: 'bottom 55%',
-    onToggle: s => group.classList.toggle('is-open', s.isActive) });
-})();/* =========================================================
+})();
+/* =========================================================
    CASE STUDY 03 — aircon funnel simulator (#cs3Sim)
    One lead, two paths: books straight away, or leaves and
    gets chased by Chloe until they book. Edit PATHS to change it.
