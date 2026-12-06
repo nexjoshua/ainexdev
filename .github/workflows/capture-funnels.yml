@@ -1,0 +1,43 @@
+name: Capture funnel screenshots
+
+on:
+  workflow_dispatch:
+  push:
+    paths: ['data.js']
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Playwright
+        run: |
+          npm i --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Take the screenshots
+        run: node tools/capture-funnels.mjs
+
+      - name: Commit them
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/funnels
+          git diff --cached --quiet && echo "No changes" && exit 0
+          git commit -m "Update funnel screenshots"
+          git push
+
+      - name: Rebuild the site
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
