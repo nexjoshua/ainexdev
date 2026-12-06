@@ -2,6 +2,7 @@
    extras.js — testimonials + Case Study 02 (ServiceM8) 3D scene
    Needs three.js r128 (global THREE) + GSAP. Load after site.js.
    ========================================================= */
+try {
 (() => {
   'use strict';
   const S = window.SITE || {};
@@ -402,10 +403,12 @@
     still();
   })();
 })();
+} catch (e) { console.error('[extras] testimonials + case study 02 failed:', e); }
 /* =========================================================
    HIRING AUTOMATION SIMULATOR (Cool-A-Bah)
    Edit RULES to match the real "Sort applicant" branches.
    ========================================================= */
+try {
 (() => {
   'use strict';
   const form = document.getElementById('hsForm');
@@ -508,9 +511,11 @@
     io.observe(document.getElementById('hs'));
   } else run();
 })();
+} catch (e) { console.error('[extras] hiring simulator failed:', e); }
 /* =========================================================
    SIDEBAR — Case Study + Work sub-menus: open + highlight while scrolling
    ========================================================= */
+try {
 (() => {
   if (!window.ScrollTrigger) return;
   const $ = s => document.querySelector(s);
@@ -534,11 +539,13 @@
       onToggle: s => group.classList.toggle('is-open', s.isActive) });
   });
 })();
+} catch (e) { console.error('[extras] sidebar menus failed:', e); }
 /* =========================================================
    CASE STUDY 03 — aircon funnel simulator (#cs3Sim)
    One lead, two paths: books straight away, or leaves and
    gets chased by Chloe until they book. Edit PATHS to change it.
    ========================================================= */
+try {
 (() => {
   'use strict';
   const root = document.getElementById('cs3Sim');
@@ -639,10 +646,12 @@
     }, { threshold: .35 }).observe(root);
   } else run();
 })();
+} catch (e) { console.error('[extras] case study 03 simulator failed:', e); }
 /* =========================================================
    AD FUNNELS — landing page grid (#ad-funnels), from SITE.funnels
    Screenshot order: your own file → live mShots screenshot → text fallback
    ========================================================= */
+try {
 (() => {
   'use strict';
   const grid = document.getElementById('afGrid');
@@ -734,3 +743,4 @@
     ScrollTrigger.batch(cards, { start: 'top 92%', once: true, onEnter: b => gsap.to(b, { opacity: 1, y: 0, duration: .9, stagger: .08, ease: 'power3.out' }) });
   }
 })();
+} catch (e) { console.error('[extras] ad funnels failed:', e); }
