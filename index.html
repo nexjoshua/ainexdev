@@ -21,10 +21,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Nunito:wght@400;600;700;800&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./site.css?v=20261206b">
-<link rel="stylesheet" href="./showcase3d.css?v=20261206b">
-<link rel="stylesheet" href="./extras.css?v=20261206b">
-<link rel="stylesheet" href="./premium.css?v=20261206b">
+<link rel="stylesheet" href="./site.css?v=20261215a">
+<link rel="stylesheet" href="./showcase3d.css?v=20261215a">
+<link rel="stylesheet" href="./extras.css?v=20261215a">
+<link rel="stylesheet" href="./premium.css?v=20261215a">
+<link rel="stylesheet" href="./highlights.css?v=20261215a">
 </head>
 <body>
 
@@ -52,6 +53,7 @@
     <div class="side-group" data-group-for="case">
       <a href="#case" data-nav="case" aria-haspopup="true"><i>02</i><span>Case Study</span><b class="side-caret" aria-hidden="true"></b></a>
       <div class="side-sub"><div>
+        <a href="#booking-agent" data-sub="agent">AI booking agent</a>
         <a href="#case" data-sub="ncr">North City Roofing</a>
         <a href="#servicem8" data-sub="sm8">CRM → ServiceM8</a>
         <a href="#aircon" data-sub="aircon">Aircon funnel + AI</a>
@@ -62,6 +64,7 @@
     <div class="side-group" data-group-for="work">
       <a href="#work" data-nav="work" aria-haspopup="true"><i>05</i><span>Work</span><b class="side-caret" aria-hidden="true"></b></a>
       <div class="side-sub"><div>
+        <a href="#mk-sushi" data-sub="sushi">MK Sushi 3D site</a>
         <a href="#automation-spotlight" data-sub="automations">Automations</a>
         <a href="#websites" data-sub="websites">Website works</a>
       </div></div>
@@ -156,8 +159,192 @@
       <div class="hero-slider hm" id="heroSlider" data-cursor="Play" tabindex="0" role="button" aria-label="Watch the featured websites full size"></div>
     </div>
 
-    <a href="#story" class="cue"><span>Learn more</span><i>↓</i></a>
+    <a href="#booking-agent" class="cue"><span>Learn more</span><i>↓</i></a>
   </section>
+  <!-- ============ SECTION 2 · CASE STUDY 04: AI BOOKING AGENT (AppointWise) ============ -->
+  <section class="cs2 bk" id="booking-agent" data-group="case" data-narrate="An AI agent that|*books the call*.">
+    <div class="cs2-bg" aria-hidden="true"></div>
+    <div class="cs2-in">
+
+      <div class="cs2-top">
+        <div class="cs2-copy">
+          <p class="kicker">Newest case study · AppointWise + GoHighLevel · Dec 2026</p>
+          <h2 class="split big">It used to text a broken link. <em>Now it books the call.</em></h2>
+          <p class="lead">I rebuilt an AI text agent that follows up quote leads who haven't booked their call. It now books the call inside the conversation, and it runs from reusable aircon and roofing templates. Five client accounts were live and tested the same day.</p>
+          <dl class="chips">
+            <div><dt>Client</dt><dd>Lead generation agency for Australian aircon and roofing businesses</dd></div>
+            <div><dt>Role</dt><dd>Diagnosis, rebuild, templates, rollout</dd></div>
+            <div><dt>Stack</dt><dd>AppointWise AI · GoHighLevel</dd></div>
+          </dl>
+          <div class="actions">
+            <a class="btn btn-solid mag" href="./assets/case-studies/ai-booking-agent/ai-booking-agent-case-study.pdf" target="_blank" rel="noopener">Read the full case study (PDF)</a>
+            <a class="link" href="#bkSim">Text the agent ↓</a>
+          </div>
+        </div>
+
+        <a class="cs2-doc" href="./assets/case-studies/ai-booking-agent/ai-booking-agent-case-study.pdf" target="_blank" rel="noopener" data-cursor="Open PDF" aria-label="Open the AI booking agent case study PDF">
+          <div class="cs2-stack">
+            <i class="cs2-under u2"></i><i class="cs2-under u1"></i>
+            <div class="cs2-sheet">
+              <p class="cs2-sheet-k">Case study | AI automation · Dec 2026</p>
+              <h4>Rebuilding an AI Booking Agent That Actually Books</h4>
+              <p class="cs2-sheet-s">SMS booking chaser for aircon and roofing leads</p>
+              <div class="cs2-sheet-meta"><span>Aircon + roofing</span><span>Australia</span><span>GHL · AppointWise</span></div>
+              <i class="ln"></i><i class="ln"></i><i class="ln s"></i><i class="ln"></i><i class="ln m"></i>
+              <div class="cs2-sheet-stats"><b>5 accounts</b><b>Same day</b><b>2 templates</b></div>
+              <i class="ln"></i><i class="ln s"></i>
+              <p class="cs2-sheet-f">Prepared by Joshua Mendoza</p>
+            </div>
+          </div>
+          <span class="cs2-open">Open PDF ↗</span>
+        </a>
+      </div>
+
+      <!-- interactive: choose the lead's reply -->
+      <div class="bk-sim" id="bkSim">
+        <div class="bk-sim-head">
+          <p class="hs-k">Try it</p>
+          <h3>Reply as the lead and see what the agent does.</h3>
+        </div>
+        <div class="bk-grid">
+          <div class="bk-left">
+            <div class="bk-pick"><p class="hs-k">Your reply</p>
+            <div class="bk-replies" role="group" aria-label="Choose the lead's reply">
+              <button type="button" data-r="book" aria-pressed="false">yeah tomorrow arvo</button>
+              <button type="button" data-r="price" aria-pressed="false">how much roughly?</button>
+              <button type="button" data-r="question" aria-pressed="false">do you do ducted as well?</button>
+              <button type="button" data-r="human" aria-pressed="false">can someone call me</button>
+              <button type="button" data-r="stop" aria-pressed="false">not interested</button>
+            </div></div>
+            <div class="bk-check"><p class="hs-k">Checked top to bottom, first match wins</p>
+            <ul class="bk-routes">
+              <li data-k="stop"><strong>Not interested or STOP</strong><span>Stop. Nothing more is sent.</span></li>
+              <li data-k="human"><strong>Asks for a person</strong><span>One handoff text, then silent.</span></li>
+              <li data-k="booked"><strong>Already booked</strong><span>Mark as booked, then stop.</span></li>
+              <li data-k="book"><strong>Agrees or names a time</strong><span>Book the call in the chat.</span></li>
+              <li data-k="price"><strong>Price question</strong><span>No price. Offer the call.</span></li>
+              <li data-k="question"><strong>Other question</strong><span>Short answer, then offer the call.</span></li>
+            </ul>
+            <p class="cs2-status" id="bkStatus" aria-live="polite" style="text-align:left;margin-top:1rem;min-height:3em"></p></div>
+          </div>
+
+          <figure class="bk-col is-before">
+            <div class="cs3-phone">
+              <div class="cs3-phone-top"><b>Old agent</b><small>Copied between accounts</small></div>
+              <div class="cs3-thread">
+                <div class="cs3-msg ai is-blank">Grab a time here:</div>
+                <div class="cs3-msg me">There's not a link.</div>
+                <div class="cs3-msg sys is-quiet">Another lead</div>
+                <div class="cs3-msg me">tomorrow arvo works</div>
+                <div class="cs3-msg ai">Grab a time here: <u>booking link</u></div>
+                <div class="cs3-msg sys is-bad">Link sent again · nothing booked</div>
+              </div>
+            </div>
+            <figcaption><b>Before</b><small>It could only send a link, and sometimes the link was missing.</small></figcaption>
+          </figure>
+
+          <figure class="bk-col is-after">
+            <div class="cs3-phone">
+              <div class="cs3-phone-top"><b>New agent</b><small>Books from the live calendar</small></div>
+              <div class="cs3-thread" id="bkThread" aria-live="polite"></div>
+            </div>
+            <figcaption><b>After</b><small>Every yes ends at one booking step.</small></figcaption>
+          </figure>
+        </div>
+        <p class="fine bk-fine">Example wording. The order of checks and the outcome of each reply match the live build.</p>
+      </div>
+
+      <div class="cs2-block">
+        <div class="head"><p class="kicker">The diagnosis</p><h3 class="split">Three failures, three separate causes.</h3><p>The agent broke after it was copied from one client account into three others. Fixing the link alone would still have left a bot that sends a link and stops.</p></div>
+        <ul class="cs2-issues">
+          <li class="card rv cs2-issue"><h4>Texts with no link</h4><p class="bad"><b>Cause</b>The prompt and the flow used two different values for the booking link, and one was empty in the copied accounts.</p><p class="fix"><b>Fix</b>Every link now comes from one GHL custom value.</p></li>
+          <li class="card rv cs2-issue"><h4>The wrong owner's name</h4><p class="bad"><b>Cause</b>The caller's name carried over from the original client's account.</p><p class="fix"><b>Fix</b>Names are gone. It says "our technician" or "our roofer".</p></li>
+          <li class="card rv cs2-issue"><h4>It never booked</h4><p class="bad"><b>Cause</b>The prompt told the agent never to book a time itself, and every branch ended with a link.</p><p class="fix"><b>Fix</b>A native booking step offers real times over the next 7 days.</p></li>
+        </ul>
+      </div>
+
+      <div class="cs2-block">
+        <div class="head"><p class="kicker">Inside AppointWise</p><h3 class="split">One booking step. Six ways a reply can go.</h3></div>
+        <div class="bk-shots" data-lb-group>
+          <figure class="shot wipe" data-lb="./assets/case-studies/ai-booking-agent/agent-canvas-final.webp" data-lb-cap="LP Booking Chaser in the AppointWise conversation builder" data-cursor="View"><img src="./assets/case-studies/ai-booking-agent/agent-canvas-final.webp" alt="AppointWise conversation builder: Start, Intro, a six-way Route Reply branch, and paths to Book Call, Handoff Message and the end steps" width="1400" height="868" loading="lazy"><figcaption><strong>The rebuilt conversation</strong>Every path where the lead agrees runs to the same Book Call step. A request for a person gets its own handoff message.</figcaption></figure>
+          <figure class="shot wipe" data-lb="./assets/case-studies/ai-booking-agent/agent-canvas-first.webp" data-lb-cap="An earlier pass, before the handoff message was added" data-cursor="View"><img src="./assets/case-studies/ai-booking-agent/agent-canvas-first.webp" alt="An earlier version of the same AppointWise flow without a separate handoff message" width="1400" height="845" loading="lazy"><figcaption><strong>An earlier pass</strong>Here, asking for a person ended the chat the same way as "not interested". The final version separates the two.</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="cs2-block bk-tpl">
+        <div class="head"><p class="kicker">Built to be copied</p><h3 class="split">Two templates, nothing client-specific inside.</h3><p>The original bug came from copying one client's setup into others. Now each client's details live in custom values and account settings, never in the prompts.</p></div>
+        <div class="grid-2">
+          <div class="card rv"><h4>Aircon template</h4><p>Never diagnoses a fault, and hands repairs and breakdowns to a person. Rolled out to <b>3 aircon accounts</b>.</p></div>
+          <div class="card rv"><h4>Roofing template</h4><p>Hands off active leaks, storm damage, insurance and strata jobs, and never tells a lead to climb onto their roof. Loaded into <b>2 roofing accounts</b>.</p></div>
+        </div>
+      </div>
+
+      <div class="cs2-block">
+        <div class="head center"><p class="kicker">The outcome</p><h3 class="split">Reported, rebuilt and live <em>the same day.</em></h3></div>
+        <ul class="cs2-results">
+          <li class="cs2-stat rv"><strong>5</strong><span>client accounts</span><small>each tested with the same five replies</small></li>
+          <li class="cs2-stat rv"><strong>7 days</strong><span>of real open times</span><small>offered from the client's own calendar</small></li>
+          <li class="cs2-stat rv"><strong>~6</strong><span>fields per new client</span><small>instead of rewriting prompts</small></li>
+        </ul>
+        <p class="note cs2-why"><strong>Still to come.</strong> Booking rates will be added once there's enough lead volume to compare before and after.</p>
+        <div class="cs2-cta">
+          <button class="btn btn-solid mag" type="button" data-hire>Get an agent that books</button>
+          <a class="btn btn-ghost mag" href="#aircon">See the funnel it follows up</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 3 · MK SUSHI BAR, 3D WEBSITE ============ -->
+  <section class="mk" id="mk-sushi" data-group="work" data-narrate="Then a 3D site|you can almost *taste*." aria-label="MK Sushi Bar 3D website">
+    <div class="mk-in">
+      <div class="head center">
+        <p class="kicker">Featured 3D website</p>
+        <h2 class="split big">A sushi platter that <em>comes apart as you scroll.</em></h2>
+        <p>MK Sushi Bar, a concept site for an Asian fusion restaurant in Taytay and Antipolo, Rizal. Click either screen to watch it full size.</p>
+      </div>
+
+      <div class="mk-stage" id="mkStage">
+        <div class="mk-rig"><div class="mk-look" data-lb-group>
+          <span class="mk-cut is-far" style="--x:-1%;--y:6%;--w:9%;--z:-80px;--t:8s" aria-hidden="true"><img src="./assets/mk-sushi/cut-tobiko.webp" alt="" loading="lazy"></span>
+          <div class="mk-screen" data-lb="./videos/mksushi-desktop.mp4" data-lb-type="video" data-lb-cap="MK Sushi Bar · desktop" data-cursor="Play" aria-label="Watch the MK Sushi Bar desktop recording full size">
+            <div class="browser-bar"><i></i><i></i><i></i><em>nexjoshua.github.io/mk-sushi</em></div>
+            <div class="browser-screen"><video data-src="./videos/mksushi-desktop.mp4" poster="./assets/mk-sushi/mksushi-desktop-poster.jpg" muted loop playsinline preload="none"></video></div>
+          </div>
+          <span class="mk-cut" style="--x:91%;--y:3%;--w:10%;--z:70px;--t:6.5s;--r:-9deg" aria-hidden="true"><img src="./assets/mk-sushi/cut-gold.webp" alt="" loading="lazy"></span>
+          <span class="mk-cut" style="--x:1%;--y:30%;--w:11%;--z:110px;--t:7.5s" aria-hidden="true"><img src="./assets/mk-sushi/cut-tuna.webp" alt="" loading="lazy"></span>
+          <span class="mk-cut" style="--x:66%;--y:96%;--w:9%;--z:130px;--t:6s;--r:-6deg" aria-hidden="true"><img src="./assets/mk-sushi/cut-salmon.webp" alt="" loading="lazy"></span>
+          <span class="mk-cut mk-plate" style="--z:80px" aria-hidden="true"><img src="./assets/mk-sushi/cut-plate.webp" alt="" loading="lazy"></span>
+          <div class="phone mk-phone" data-lb="./videos/mksushi-phone.mp4" data-lb-type="video" data-lb-cap="MK Sushi Bar · mobile" data-cursor="Play" aria-label="Watch the MK Sushi Bar mobile recording full size"><video data-src="./videos/mksushi-phone.mp4" poster="./assets/mk-sushi/mksushi-phone-poster.jpg" muted loop playsinline preload="none"></video></div>
+        </div></div>
+      </div>
+
+      <div class="mk-info">
+        <div>
+          <h3>MK Sushi Bar</h3>
+          <p class="lead">Five pages, hand-coded in HTML, CSS and JavaScript. The food does the selling: every dish gets its own colour, its own stage and room to move.</p>
+          <div class="actions">
+            <a class="btn btn-solid mag" href="https://nexjoshua.github.io/mk-sushi/" target="_blank" rel="noopener">Open the live site ↗</a>
+            <button class="btn btn-ghost mag" type="button" data-hire>Get a 3D site like this</button>
+          </div>
+        </div>
+        <ul class="mk-feats">
+          <li><strong>Six signature dishes</strong>Each platter spins in while the ingredients scatter and the whole page changes colour.</li>
+          <li><strong>Depth that follows you</strong>The plate tilts and the ingredients drift with the mouse, each at its own distance.</li>
+          <li><strong>A platter you scroll apart</strong>120 frames, tied to the scroll bar, lift the sashimi rose off its plate.</li>
+          <li><strong>Made for phones too</strong>Swipe between dishes, with menu, call and order always in reach.</li>
+        </ul>
+      </div>
+
+      <div class="mk-shots" data-lb-group>
+        <figure class="shot wipe" data-lb="./assets/mk-sushi/mksushi-crimson.jpg" data-lb-cap="Hero: the Crimson platter" data-cursor="View"><img src="./assets/mk-sushi/mksushi-crimson.jpg" alt="MK Sushi Bar hero with the word Crimson behind a sashimi platter" width="1440" height="900" loading="lazy"><figcaption><strong>The hero</strong></figcaption></figure>
+        <figure class="shot wipe" data-lb="./assets/mk-sushi/mksushi-exploded.jpg" data-lb-cap="Scroll sequence: the platter comes apart" data-cursor="View"><img src="./assets/mk-sushi/mksushi-exploded.jpg" alt="Sashimi, garnish and roe floating above an empty plate" width="1440" height="900" loading="lazy"><figcaption><strong>The scroll sequence</strong></figcaption></figure>
+        <figure class="shot wipe" data-lb="./assets/mk-sushi/mksushi-collection.jpg" data-lb-cap="The collection: one colour per dish" data-cursor="View"><img src="./assets/mk-sushi/mksushi-collection.jpg" alt="Fresh spring rolls on a green stage in the collection section" width="1440" height="900" loading="lazy"><figcaption><strong>The collection</strong></figcaption></figure>
+        <figure class="shot wipe" data-lb="./assets/mk-sushi/mksushi-aburi.jpg" data-lb-cap="Aburi: torched rolls with live menu prices" data-cursor="View"><img src="./assets/mk-sushi/mksushi-aburi.jpg" alt="Aburi section with smoking rolls and a price list" width="1440" height="900" loading="lazy"><figcaption><strong>The aburi menu</strong></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ PREMIUM WEBSITE SAMPLES (3D MacBook + iPhone) ============ -->
   <section class="pw" id="premium-samples" data-group="home" data-narrate="Premium sites,|built to *impress*." aria-label="Premium website samples">
     <div class="pw-bg" aria-hidden="true"></div>
@@ -762,23 +949,23 @@
     </div>
   </section>
 
-  <!-- ============ AD FUNNELS: aircon landing pages ============ -->
-  <section class="sec af" id="ad-funnels" data-group="funnels" data-narrate="One template,|*eleven* funnels.">
+  <!-- ============ AD FUNNELS: aircon + roofing landing pages ============ -->
+  <section class="sec af" id="ad-funnels" data-group="funnels" data-narrate="Same structure,|*seventeen* funnels.">
     <div class="head center">
-      <p class="kicker">Ad funnels · Air conditioning</p>
+      <p class="kicker">Ad funnels · Air conditioning &amp; roofing</p>
       <h2 class="split big">Landing pages <em>built for ads.</em></h2>
-      <p>Eleven live quote funnels for Australian aircon installers, each one built for Meta ads and wired into GoHighLevel. Same proven structure, every page written for the business, its suburbs and its offer.</p>
+      <p>Seventeen live quote funnels for Australian aircon installers and roofers, each one built for Meta ads and wired into GoHighLevel. Same proven structure, every page written for the business, its suburbs and its offer.</p>
     </div>
 
     <ul class="af-stats">
-      <li><strong id="afCount">11</strong><span>live funnels</span></li>
-      <li><strong>3</strong><span>states · NSW, QLD, WA</span></li>
+      <li><strong id="afCount">17</strong><span>live funnels</span></li>
+      <li><strong>4</strong><span>states · NSW, QLD, VIC, WA</span></li>
       <li><strong>2-step</strong><span>quote form, then booking</span></li>
-      <li><strong>1</strong><span>reusable GHL template</span></li>
+      <li><strong>2</strong><span>trades · aircon and roofing</span></li>
     </ul>
 
-    <div class="filters af-filters" id="afFilters" role="group" aria-label="Filter funnels by state">
-      <button class="is-on" data-f="all">All</button><button data-f="NSW">NSW</button><button data-f="QLD">QLD</button><button data-f="WA">WA</button>
+    <div class="filters af-filters" id="afFilters" role="group" aria-label="Filter funnels by state or trade">
+      <button class="is-on" data-f="all">All</button><button data-f="NSW">NSW</button><button data-f="QLD">QLD</button><button data-f="VIC">VIC</button><button data-f="WA">WA</button><button data-f="Roofing">Roofing</button>
     </div>
     <div class="af-grid" id="afGrid" data-lb-group></div>
 
@@ -1210,10 +1397,11 @@
 <script src="https://cdn.jsdelivr.net/gh/darkroomengineering/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="./data.js?v=20261206b"></script>
-<script src="./site.js?v=20261206b"></script>
-<script src="./showcase3d.js?v=20261206b"></script>
-<script src="./extras.js?v=20261206b"></script>
-<script src="./premium.js?v=20261206b"></script>
+<script src="./data.js?v=20261215a"></script>
+<script src="./site.js?v=20261215a"></script>
+<script src="./showcase3d.js?v=20261215a"></script>
+<script src="./extras.js?v=20261215a"></script>
+<script src="./premium.js?v=20261215a"></script>
+<script src="./highlights.js?v=20261215a"></script>
 </body>
 </html>
