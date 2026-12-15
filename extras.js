@@ -520,10 +520,10 @@ try {
   if (!window.ScrollTrigger) return;
   const $ = s => document.querySelector(s);
   const MENUS = [
-    { group: 'case', area: ['#case', '#aircon'],
-      subs: [['ncr', '#case', '#results'], ['sm8', '#servicem8', '#servicem8'], ['aircon', '#aircon', '#aircon']] },
-    { group: 'work', area: ['#work', '#ai-voice-agent'],
-      subs: [['automations', '#automation-spotlight', '#automation-library'], ['websites', '#websites', '#all-sites']] },
+    { group: 'case', area: ['#case', '#aircon'], also: '#booking-agent',
+      subs: [['agent', '#booking-agent', '#booking-agent'], ['ncr', '#case', '#results'], ['sm8', '#servicem8', '#servicem8'], ['aircon', '#aircon', '#aircon']] },
+    { group: 'work', area: ['#work', '#ai-voice-agent'], also: '#mk-sushi',
+      subs: [['sushi', '#mk-sushi', '#mk-sushi'], ['automations', '#automation-spotlight', '#automation-library'], ['websites', '#websites', '#all-sites']] },
   ];
   MENUS.forEach(m => {
     const group = document.querySelector(`.side-group[data-group-for="${m.group}"]`);
@@ -536,6 +536,9 @@ try {
     });
     // keep the sub-menu open anywhere in its area
     ScrollTrigger.create({ trigger: m.area[0], endTrigger: $(m.area[1]) ? m.area[1] : m.area[0], start: 'top 55%', end: 'bottom 55%',
+      onToggle: s => group.classList.toggle('is-open', s.isActive) });
+    // ...and in the highlighted section near the top of the page
+    if (m.also && $(m.also)) ScrollTrigger.create({ trigger: m.also, start: 'top 55%', end: 'bottom 55%',
       onToggle: s => group.classList.toggle('is-open', s.isActive) });
   });
 })();
@@ -665,7 +668,7 @@ try {
   if (count) count.textContent = list.length;
 
   grid.innerHTML = list.map(f => `
-    <article class="af-card" data-region="${esc(f.region)}">
+    <article class="af-card" data-region="${esc(f.region)}" data-trade="${esc(f.trade || 'Aircon')}">
       <div class="af-media">
         <figure class="af-frame" data-lb-cap="${esc(f.t)} · ${esc(f.where)}" data-cursor="View" tabindex="0" role="button" aria-label="View the ${esc(f.t)} landing page full size">
           <span class="af-bar"><i></i><i></i><i></i><em>${esc(host(f.url))}</em></span>
@@ -725,7 +728,7 @@ try {
   const btns = Array.from(document.querySelectorAll('#afFilters button'));
   btns.forEach(b => b.addEventListener('click', () => {
     btns.forEach(x => x.classList.toggle('is-on', x === b));
-    grid.querySelectorAll('.af-card').forEach(c => c.classList.toggle('is-hidden', b.dataset.f !== 'all' && c.dataset.region !== b.dataset.f));
+    grid.querySelectorAll('.af-card').forEach(c => c.classList.toggle('is-hidden', b.dataset.f !== 'all' && c.dataset.region !== b.dataset.f && c.dataset.trade !== b.dataset.f));
     if (window.ScrollTrigger) ScrollTrigger.refresh();
   }));
 
