@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /htmls/thank-you.html
+
+Sitemap: https://ainexdev.com/sitemap.xml
