@@ -358,7 +358,7 @@ desktop: './videos/coastal-video.mp4', mobile: './videos/coastal-phone.mp4',
    1. your own files in ./assets/funnels/<id>-desktop.jpg and <id>-mobile.jpg
       (run tools/capture-funnels.mjs to make them), or set img / mobile yourself
    2. with no file, the card shows the page headline instead
-   region = the filter tab it shows under. case = link to its case study. */
+   region = the filter tab it shows under. trade: 'Roofing' adds it to the Roofing tab. case = link to its case study. */
 window.SITE.funnels = [
   { id: 'deanrae', t: 'Dean Rae Refrigeration', where: 'Riverina, NSW', region: 'NSW', url: 'https://deanrae.airconquote.com.au/', case: '#aircon',
     h: "Free aircon quote from the Riverina's local team.", pts: ['22 years experience', '5-year workmanship warranty', 'AI booking chaser'] },
@@ -382,4 +382,18 @@ window.SITE.funnels = [
     h: 'Get a free air con quote from a local you can trust.', pts: ['5.0★ on Google', 'Authorised Gree partner', '16+ years on the tools'] },
   { id: 'hunterair', t: 'Hunter Air', where: 'Perth, WA', region: 'WA', url: 'https://hunterair.airconquote.com.au/',
     h: 'Your free air con quote from the team keeping Perth comfortable.', pts: ['Free phone quotes', 'Old system removal', 'Hisense, Samsung, Carrier'] },
+  /* --- added Dec 15, 2026 --- */
+  { id: 'techair', t: 'Tech Air Solutions & Electrical', where: 'Central Coast, NSW', region: 'NSW', url: 'https://techairsolutions.airconquote.com.au/',
+    h: 'Air conditioning, done right the first time.', pts: ['14+ years in the trade', '5-year installation warranty', '100+ five-star reviews'] },
+  { id: 'inglisair', t: 'Inglis Air', where: 'Bacchus Marsh & Melbourne West, VIC', region: 'VIC', url: 'https://inglisair.airconquote.com.au/',
+    h: 'Warm winters. Cool summers. One local team.', pts: ['Locally owned, owner-operated', 'Split, ducted & evaporative', 'Rebates on eligible upgrades'] },
+  { id: 'coolwave', t: 'Cool Wave Services', where: 'Perth, WA', region: 'WA', url: 'https://coolwave.airconquote.com.au/',
+    h: 'Beat the Perth heat before summer hits.', pts: ['Split, ducted & evaporative', 'All major brands', 'Clear, upfront pricing'] },
+  /* PW Air's page doesn't name its area: set where + region (NSW, QLD, VIC or WA) to show it under a state tab */
+  { id: 'pwair', t: 'PW Air', where: 'Australia', region: '', url: 'https://pwair.airconquote.com.au/',
+    h: 'What are you after?', pts: ['One question per screen', 'Homes, units & commercial', 'Quote, then a booked call'] },
+  { id: 'lanewoods', trade: 'Roofing', t: 'Lanewoods Roofing', where: 'Newcastle & Hunter, NSW', region: 'NSW', url: 'https://lanewoods.aussieroofquote.com/',
+    h: 'Old, tired roof? Get it replaced properly.', pts: ['5.0★ on Google', 'Tile to Colorbond re-roofs', 'Fully licensed, $0 callout'] },
+  { id: 'advancedroofing', trade: 'Roofing', t: 'Advanced Roofing Victoria', where: 'Melbourne & regional VIC', region: 'VIC', url: 'https://advancedroofingvic.aussieroofquote.com/',
+    h: 'Do we cover your property?', pts: ['Postcode check first', 'Colorbond new roofs & re-roofs', 'Free written quote'] },
 ];
