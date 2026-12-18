@@ -520,8 +520,8 @@ try {
   if (!window.ScrollTrigger) return;
   const $ = s => document.querySelector(s);
   const MENUS = [
-    { group: 'case', area: ['#case', '#aircon'], also: ['#booking-agent', '#shefer'],
-      subs: [['agent', '#booking-agent', '#booking-agent'], ['shefer', '#shefer', '#shefer'], ['ncr', '#case', '#results'], ['sm8', '#servicem8', '#servicem8'], ['aircon', '#aircon', '#aircon']] },
+    { group: 'case', area: ['#case', '#aircon'], also: ['#booking-agent', '#shefer', '#ai-chatbot'],
+      subs: [['chatbot', '#ai-chatbot', '#ai-chatbot'], ['agent', '#booking-agent', '#booking-agent'], ['shefer', '#shefer', '#shefer'], ['ncr', '#case', '#results'], ['sm8', '#servicem8', '#servicem8'], ['aircon', '#aircon', '#aircon']] },
     { group: 'work', area: ['#work', '#ai-voice-agent'], also: '#mk-sushi',
       subs: [['sushi', '#mk-sushi', '#mk-sushi'], ['automations', '#automation-spotlight', '#automation-library'], ['websites', '#websites', '#all-sites']] },
   ];
