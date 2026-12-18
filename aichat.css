@@ -1,0 +1,21 @@
+/* AI chatbot (Ainexbot) section + founder touches */
+.voice.chatv{background:radial-gradient(ellipse 70% 60% at 85% 10%,rgba(139,92,246,.2),transparent 60%),radial-gradient(ellipse 60% 50% at 10% 100%,rgba(236,72,153,.12),transparent 60%),var(--card);border-color:rgba(167,139,250,.35)}
+.chatv h2 em{background:linear-gradient(100deg,#facc15,#f472b6)!important;-webkit-background-clip:text!important;background-clip:text!important}
+.chatv .voice-caps li{border-left-color:rgba(167,139,250,.6)}
+.btn-chat{background:linear-gradient(120deg,#facc15,#f472b6);color:#0b0c0e;box-shadow:0 14px 34px -10px rgba(244,114,182,.55)}
+.chatv-visual{position:relative;display:grid;place-items:center;padding:0 0 90px}
+.chatv-phone{width:min(290px,100%);margin-right:26%;border:1px solid #e4e7ee;background:#fff;border-radius:30px;padding:9px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.1)}
+.chatv-top{display:flex;align-items:center;gap:10px;padding:10px 10px 9px;border-bottom:1px solid #eef0f4}
+.chatv-top i{width:32px;height:32px;border-radius:50%;background:#13235c;display:grid;place-items:center;color:#fff;font:800 14px/1 system-ui;font-style:normal}
+.chatv-top b{display:block;color:#0f1733;font:700 13px/1.2 system-ui}.chatv-top small{color:#16a34a;font:600 11px/1.2 system-ui}
+.chatv-msgs{display:flex;flex-direction:column;gap:7px;padding:12px 8px 10px}
+.chatv-msgs p{margin:0;max-width:84%;padding:8px 12px;border-radius:16px;font:13px/1.35 system-ui,-apple-system,sans-serif}
+.chatv-msgs .u{align-self:flex-end;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;border-bottom-right-radius:5px}
+.chatv-msgs .b{align-self:flex-start;background:#f0f2f5;color:#0f1733;border-bottom-left-radius:5px}
+.chatv-msgs .ev{align-self:center;background:#ecfdf3;color:#067647;font-weight:700;font-size:11px;border-radius:99px;padding:5px 11px}
+.chatv-shot{position:absolute;right:0;bottom:0;width:50%;margin:0;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 50px -20px rgba(0,0,0,.8);transform:rotate(3deg)}
+.chatv-shot img{display:block;width:100%;height:auto}
+.chatv .vbadge.b1{top:auto;bottom:24px;left:0;right:auto}
+.founder-pill{display:inline-flex;align-items:center;gap:.45rem;margin-left:.5rem;padding:.35rem .8rem;border-radius:99px;font-size:.8rem;font-weight:600;color:#92400e;border:1px solid #fcd34d;background:#fef3c7;text-decoration:none;vertical-align:middle}
+.founder-pill:hover{background:#fde68a}
+@media(max-width:900px){.chatv-visual{padding:0}.chatv-phone{margin:0 auto}.chatv-shot{position:relative;right:auto;bottom:auto;width:78%;margin:-14px 0 0 auto;transform:rotate(2deg)}}
