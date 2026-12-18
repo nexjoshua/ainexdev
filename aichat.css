@@ -19,3 +19,11 @@
 .founder-pill{display:inline-flex;align-items:center;gap:.45rem;margin-left:.5rem;padding:.35rem .8rem;border-radius:99px;font-size:.8rem;font-weight:600;color:#92400e;border:1px solid #fcd34d;background:#fef3c7;text-decoration:none;vertical-align:middle}
 .founder-pill:hover{background:#fde68a}
 @media(max-width:900px){.chatv-visual{padding:0}.chatv-phone{margin:0 auto}.chatv-shot{position:relative;right:auto;bottom:auto;width:78%;margin:-14px 0 0 auto;transform:rotate(2deg)}}
+/* case study: build journey gallery */
+.cb-journey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem;align-items:start}
+.cb-journey figure{margin:0}
+.cb-journey img{display:block;width:100%;height:auto;border-radius:14px}
+.cb-journey figure:first-child img{max-height:340px;width:auto;margin:0 auto}
+.cb-journey figcaption{margin-top:.6rem;padding:0 4px;font-size:.85rem;line-height:1.45;color:var(--muted,#8a94a6)}
+@media(max-width:900px){.cb-journey{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cb-journey{grid-template-columns:minmax(0,1fr)}}
